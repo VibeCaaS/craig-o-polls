@@ -5,7 +5,6 @@ import { Badge } from '@/components/ui/badge';
 import { 
   BarChart3, 
   CheckCircle2, 
-  Users, 
   Code, 
   Shield, 
   Zap,

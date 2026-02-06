@@ -24,9 +24,7 @@ import {
   CheckCircle2,
   Users,
   Calendar,
-  MoreVertical,
-  Eye,
-  Pencil
+  Eye
 } from 'lucide-react';
 import { usePollStore } from '@/lib/store';
 import { Poll } from '@/types/poll';

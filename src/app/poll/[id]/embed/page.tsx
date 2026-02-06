@@ -11,12 +11,12 @@ import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { CheckCircle2, AlertCircle, BarChart3, ExternalLink } from 'lucide-react';
+import { CheckCircle2, AlertCircle, ExternalLink } from 'lucide-react';
 import { PollResponse } from '@/types/poll';
 
 export default function EmbedPage() {
   const params = useParams();
-  const { getPoll, addResponse, hasVoted, getResponsesForPoll } = usePollStore();
+  const { getPoll, addResponse, hasVoted } = usePollStore();
   const [mounted, setMounted] = useState(false);
   const [responses, setResponses] = useState<Record<string, string | number>>({});
   const [submitted, setSubmitted] = useState(false);

@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Craig-O-Polls
+
+🗳️ Quick poll and survey creator - Create polls in seconds, share anywhere, get instant results.
+
+**Live:** [https://craig-o-polls.vibecaas.app](https://craig-o-polls.vibecaas.app)
+
+## Features
+
+- ✅ **Multiple Choice Questions** - Create classic polls with unlimited options
+- ⭐ **Rating Scales** - Customizable 1-5 or 1-10 rating scales
+- 🔒 **Anonymous Voting** - Enable anonymous responses for honest feedback
+- 📊 **Results Dashboard** - Real-time results with beautiful visualizations
+- 🔗 **Embed Anywhere** - Get embed code for any website or blog
+- ⚡ **Instant Sharing** - Share with a simple link, works on any device
+
+## Tech Stack
+
+- **Framework:** Next.js 14 (App Router)
+- **Styling:** Tailwind CSS
+- **UI Components:** shadcn/ui
+- **State Management:** Zustand (with persistence)
+- **Payments:** Stripe
+- **Deployment:** Vercel
+
+## Pricing
+
+| Plan | Price | Features |
+|------|-------|----------|
+| **Free** | $0/month | 10 polls/month, unlimited responses, all question types |
+| **Pro** | $9/month | Unlimited polls, advanced analytics, custom branding, API access |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm or yarn
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/VibeCaaS/craig-o-polls.git
+cd craig-o-polls
+
+# Install dependencies
+npm install
+
+# Copy environment variables
+cp .env.example .env.local
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+# App
+NEXT_PUBLIC_APP_URL=http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Stripe
+STRIPE_SECRET_KEY=sk_xxx
+STRIPE_PUBLISHABLE_KEY=pk_xxx
+STRIPE_WEBHOOK_SECRET=whsec_xxx
+STRIPE_PRICE_ID=price_xxx
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── api/
+│   │   ├── checkout/     # Stripe checkout
+│   │   └── webhook/      # Stripe webhooks
+│   ├── create/           # Poll creator page
+│   ├── dashboard/        # User dashboard
+│   ├── poll/[id]/        # Poll pages (vote, results, embed)
+│   └── pricing/          # Pricing page
+├── components/
+│   ├── ui/               # shadcn/ui components
+│   ├── poll-creator.tsx  # Poll creation form
+│   ├── poll-voter.tsx    # Voting interface
+│   ├── results-dashboard.tsx
+│   ├── header.tsx
+│   └── footer.tsx
+├── lib/
+│   └── store.ts          # Zustand store
+└── types/
+    └── poll.ts           # TypeScript types
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Stripe Products
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Product ID:** `prod_TvpBLJWVtvg2AO`
+- **Price ID:** `price_1SxxXEEHBwvjwYhUf3ANdkat` ($9/month)
 
-## Deploy on Vercel
+## Embed Code
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+To embed a poll on your website:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```html
+<iframe 
+  src="https://craig-o-polls.vibecaas.app/poll/YOUR_POLL_ID/embed" 
+  width="100%" 
+  height="500" 
+  frameborder="0" 
+  style="border-radius: 12px; border: 1px solid #e5e7eb;">
+</iframe>
+```
+
+## License
+
+MIT License
+
+---
+
+© 2026 Craig-O-Polls powered by [VibeCaaS.com](https://vibecaas.com) a division of [NeuralQuantum.ai LLC](https://neuralquantum.ai). All rights reserved.
